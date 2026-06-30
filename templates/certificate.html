@@ -1,0 +1,157 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Certificate</title>
+
+<link rel="stylesheet" href="{% static 'css/certificate.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="certificate">
+
+    <div class="border">
+
+        <div class="header">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-graduation-cap"></i>
+
+        <h2>EventHub</h2>
+
+    </div>
+
+    <h3>CERTIFICATE OF PARTICIPATION</h3>
+
+    <h1>Achievement Award</h1>
+
+    <p>
+
+        This certificate is proudly presented to
+
+    </p>
+
+</div>
+
+        <div class="student-name">
+
+            {{ registration.full_name }}
+
+        </div>
+
+        <div class="gold-seal">
+
+    <i class="fa-solid fa-award"></i>
+
+</div>
+
+        <p class="content">
+
+            for successfully participating in
+
+        </p>
+
+        <h2>
+
+            {{ registration.event.title }}
+
+        </h2>
+
+        <p class="content">
+
+            organized by
+
+            <strong>
+
+                {{ registration.event.organizer }}
+
+            </strong>
+
+            on
+
+            <strong>
+
+                {{ registration.event.date }}
+
+            </strong>
+
+        </p>
+
+        <div class="certificate-id">
+
+           Certificate ID :
+<strong>{{ certificate_id }}</strong>
+
+        </div>
+        <div class="issue-date">
+
+    Issued On :
+
+    {{ issue_date|date:"d F Y" }}
+
+</div>
+
+        <div class="footer">
+
+    <div class="signature">
+
+        ______________________
+
+        <p>Event Coordinator</p>
+
+    </div>
+
+    <div class="seal-text">
+
+        VERIFIED CERTIFICATE
+
+    </div>
+
+    <div class="signature">
+
+        ______________________
+
+        <p>EventHub</p>
+
+    </div>
+
+</div>
+
+        <div class="buttons">
+
+            <button onclick="window.print()">
+
+                <i class="fa-solid fa-print"></i>
+
+                Print Certificate
+
+            </button>
+
+            <a href="{% url 'my_events' %}">
+
+                Back
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

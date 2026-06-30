@@ -1,0 +1,178 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register Event</title>
+
+    <link rel="stylesheet" href="{% static 'css/register_event.css' %}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT -->
+
+    <div class="left">
+
+        <img src="{{ event.image.url }}" alt="{{ event.title }}">
+
+        <h2>{{ event.title }}</h2>
+
+        <p>
+            {{ event.description }}
+        </p>
+
+        <div class="event-info">
+
+            <p>
+                <i class="fa-solid fa-calendar-days"></i>
+
+                {{ event.date }}
+
+            </p>
+
+            <p>
+
+                <i class="fa-solid fa-clock"></i>
+
+                {{ event.time }}
+
+            </p>
+
+            <p>
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                {{ event.venue }}
+
+            </p>
+
+            <p>
+
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                ₹ {{ event.registration_fee }}
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="right">
+
+        <h1>Event Registration</h1>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="input-box">
+
+                <label>Full Name</label>
+
+                <input
+                type="text"
+                name="full_name"
+                value="{{ request.user.get_full_name }}"
+                required>
+
+            </div>
+
+            <div class="input-box">
+
+                <label>Email</label>
+
+                <input
+                type="email"
+                name="email"
+                value="{{ request.user.email }}"
+                required>
+
+            </div>
+
+            <div class="input-box">
+
+                <label>Phone</label>
+
+                <input
+                type="text"
+                name="phone"
+                value="{{ profile.phone }}"
+                required>
+
+            </div>
+
+            <div class="input-box">
+
+                <label>Department</label>
+
+                <input
+                type="text"
+                name="department"
+                value="{{ profile.department }}"
+                required>
+
+            </div>
+
+            <div class="input-box">
+
+                <label>Semester</label>
+
+                <input
+                type="text"
+                name="semester"
+                value="{{ profile.semester }}"
+                required>
+
+            </div>
+
+            <div class="input-box">
+
+                <label>College</label>
+
+                <input
+                type="text"
+                name="college"
+                value="Your College Name"
+                required>
+
+            </div>
+
+            <div class="button-group">
+
+    <a href="{% url 'events' %}" class="cancel-btn">
+
+        Cancel
+
+    </a>
+
+    <button type="submit">
+
+        Proceed to Payment
+
+    </button>
+
+</div>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

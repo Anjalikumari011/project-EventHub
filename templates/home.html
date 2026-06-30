@@ -1,0 +1,801 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Event Management</title>
+
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<!--================== SIDEBAR ==================-->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="close-btn" id="close-btn">
+        <i class="fa-solid fa-xmark"></i>
+    </div>
+
+    <div class="sidebar-logo">
+        <i class="fa-solid fa-calendar-days"></i>
+        <h2>EventHub</h2>
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="{% url 'home' %}">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'events' %}">
+                <i class="fa-solid fa-calendar-days"></i>
+                Events
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'contact' %}">
+                <i class="fa-solid fa-phone"></i>
+                Contact
+            </a>
+        </li>
+
+        {% if user.is_authenticated %}
+
+        <li>
+            <a href="{% url 'profile' %}">
+    <i class="fa-solid fa-user"></i>
+    Profile
+</a>
+        </li>
+
+        <li>
+            <a href="{% url 'my_events' %}">
+    <i class="fa-solid fa-ticket"></i>
+    My Events
+</a>
+        </li>
+
+        <li>
+    <a href="{% url 'my_certificates' %}">
+        <i class="fa-solid fa-certificate"></i>
+        My Certificates
+    </a>
+</li>
+
+        <li>
+            <a href="{% url 'logout' %}">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </li>
+
+        {% else %}
+
+        <li>
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'signup' %}">
+                Sign Up
+            </a>
+        </li>
+
+        {% endif %}
+
+    </ul>
+
+</div>
+
+<!--================== NAVBAR ==================-->
+
+<header>
+
+<nav class="navbar">
+
+    <div class="left-nav">
+
+        <button id="menu-btn">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+        <div class="logo">
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <h2>EventHub</h2>
+
+        </div>
+
+    </div>
+
+    <ul class="nav-links">
+
+        <li>
+    <a href="{% url 'home' %}" class="active">
+        Home
+    </a>
+</li>
+
+        <li><a href="{% url 'events' %}">Events</a></li>
+
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+
+    </ul>
+
+    <div class="nav-buttons">
+
+        {% if user.is_authenticated %}
+
+        <a href="{% url 'profile' %}" class="profile-btn">
+
+            {{request.user.first_name}}
+
+        </a>
+
+        <a href="{% url 'logout' %}" class="login-btn">
+
+            Logout
+
+        </a>
+
+        {% else %}
+
+        <a href="{% url 'login' %}" class="login-btn">
+
+            Login
+
+        </a>
+
+        <a href="{% url 'signup' %}" class="signup-btn">
+
+            Get Started
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+</header>
+
+<!--================== HERO ==================-->
+
+<section class="hero">
+
+<div class="overlay"></div>
+
+<div class="hero-content">
+
+    <span class="badge">
+
+        🎉 Campus Events • Workshops • Hackathons
+
+    </span>
+
+    {% if user.is_authenticated %}
+
+    <h1>
+
+        Welcome Back,
+        {{request.user.first_name}}
+
+    </h1>
+
+    <p>
+
+        Discover upcoming events, manage your registrations,
+        download certificates and never miss any announcement.
+
+    </p>
+
+    <div class="hero-buttons">
+
+        <a href="{% url 'my_events' %}" class="primary-btn">
+
+            My Events
+
+        </a>
+
+        <a href="{% url 'events' %}" class="secondary-btn">
+
+            Explore Events
+
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <h1>
+
+        Discover Amazing
+        <span>College Events</span>
+
+    </h1>
+
+    <p>
+
+        Register for technical fests, cultural nights,
+        sports competitions, hackathons and workshops—
+        all from one beautiful platform.
+
+    </p>
+
+    <form method="GET" action="{% url 'home' %}" class="search-box">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search events..."
+        value="{{ request.GET.search }}">
+
+    <button type="submit">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+
+</form>
+
+    <div class="hero-buttons">
+
+        <a href="{% url 'events' %}" class="primary-btn">
+
+            Explore Events
+
+        </a>
+
+        <a href="{% url 'signup' %}" class="secondary-btn">
+
+            Join Now
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<div class="hero-cards">
+
+    <div class="glass-card">
+
+        <h2>50+</h2>
+
+        <p>Events</p>
+
+    </div>
+
+    <div class="glass-card">
+
+        <h2>1200+</h2>
+
+        <p>Students</p>
+
+    </div>
+
+    <div class="glass-card">
+
+        <h2>20+</h2>
+
+        <p>Clubs</p>
+
+    </div>
+
+    <div class="glass-card">
+
+        <h2>100%</h2>
+
+        <p>Certificates</p>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- Featured -->
+<!--================== FEATURED EVENT ==================-->
+
+<section class="featured-section">
+
+    <div class="section-header">
+
+        <span>Featured Event</span>
+
+        <h2>
+            Don't Miss This Event
+        </h2>
+
+        <p>
+            Join our most exciting upcoming event and experience innovation,
+            learning and unforgettable memories.
+        </p>
+
+    </div>
+
+    {% if featured_event %}
+
+    <div class="featured-card">
+
+        <!-- Image -->
+
+        <div class="featured-image">
+
+            <img src="{{ featured_event.image.url }}" alt="{{ featured_event.title }}">
+
+            <div class="featured-badge">
+
+                ⭐ Featured
+
+            </div>
+
+            <div class="featured-date">
+
+                <span>{{ featured_event.date|date:"d" }}</span>
+
+                <small>{{ featured_event.date|date:"M" }}</small>
+
+            </div>
+
+        </div>
+
+        <!-- Content -->
+
+        <div class="featured-content">
+
+            <span class="event-category">
+
+                {{ featured_event.category }}
+
+            </span>
+
+            <h2>
+
+                {{ featured_event.title }}
+
+            </h2>
+
+            <p>
+
+                {{ featured_event.description }}
+
+            </p>
+
+            <div class="event-info">
+
+                <div>
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                    <span>{{ featured_event.date }}</span>
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-clock"></i>
+
+                    <span>{{ featured_event.time }}</span>
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <span>{{ featured_event.venue }}</span>
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <span>{{ featured_event.organizer }}</span>
+
+                </div>
+
+            </div>
+
+            <div class="featured-buttons">
+
+    <a href="{% url 'register_event' featured_event.id %}" class="explore-btn">
+
+        <i class="fa-solid fa-ticket"></i>
+        Register Now
+
+    </a>
+
+</div>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-event">
+
+        <i class="fa-solid fa-calendar-xmark"></i>
+
+        <h3>No Featured Event Available</h3>
+
+        <p>
+
+            The administrator hasn't added any featured event yet.
+
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+<!--================== UPCOMING EVENTS ==================-->
+
+<section class="events-section" id="upcoming-events">
+
+    <div class="section-header">
+        <span>Upcoming Events</span>
+        <h2>Discover What's Happening</h2>
+        <p>Register now and become a part of exciting college events.</p>
+    </div>
+
+    {% if upcoming_events %}
+
+    <div class="events-grid">
+
+        {% for event in upcoming_events|slice:":3" %}
+
+        <div class="event-card">
+
+            <div class="event-image">
+                <img src="{{ event.image.url }}" alt="{{ event.title }}">
+                <span class="event-date">
+                    {{ event.date|date:"d M" }}
+                </span>
+            </div>
+
+            <div class="event-details">
+
+                <span class="category">{{ event.category }}</span>
+
+                <h3>{{ event.title }}</h3>
+
+                <p>{{ event.description|truncatewords:18 }}</p>
+
+                <div class="event-meta">
+                    <span>
+                        <i class="fa-solid fa-clock"></i>
+                        {{ event.time }}
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-location-dot"></i>
+                        {{ event.venue }}
+                    </span>
+                </div>
+
+                <div class="event-footer">
+
+                    <div class="organizer">
+                        <i class="fa-solid fa-user"></i>
+                        {{ event.organizer }}
+                    </div>
+
+                    {% if event.eventregistration_set.count >= event.max_participants %}
+
+                        <button class="closed-btn" disabled>Event Full</button>
+
+                    {% elif event.registration_deadline and event.registration_deadline < today %}
+
+                        <button class="closed-btn" disabled>Registration Closed</button>
+
+                    {% else %}
+
+                        <a href="{% url 'register_event' event.id %}" class="register-btn">
+                            Register
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}   {# 🔥 THIS WAS MISSING #}
+
+    </div>
+    <div class="view-all-wrapper">
+    <a href="{% url 'events' %}" class="view-all-btn">
+        View All Events
+    </a>
+</div>
+
+    {% else %}
+
+    <div class="empty-event">
+
+        <i class="fa-solid fa-calendar-xmark"></i>
+        <h3>No Upcoming Events</h3>
+        <p>Events will appear here once the administrator adds them.</p>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+<!--================== ANNOUNCEMENTS ==================-->
+
+<section class="announcement-section">
+
+    <div class="section-header">
+        <span>Latest Updates</span>
+        <h2>Announcements</h2>
+    </div>
+
+    {% if announcements %}
+
+        {% for announcement in announcements %}
+
+        <div class="announcement-card">
+
+            <div class="announcement-icon">
+                <i class="fa-solid fa-bullhorn"></i>
+            </div>
+
+            <div class="announcement-content">
+
+                <h3>{{ announcement.title }}</h3>
+
+                <p>{{ announcement.message }}</p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-event">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <h3>No Announcements</h3>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+<!--================== ABOUT ==================-->
+
+<section class="about-section">
+
+    <div class="about-left">
+
+        <span class="about-badge">
+            About EventHub
+        </span>
+
+        <h2>
+            One Platform For Every<br>
+            <span>College Event</span>
+        </h2>
+
+        <p>
+            EventHub simplifies event management for students and organizers.
+            Discover events, register instantly, receive updates, and download certificates
+            — all in one beautiful platform.
+        </p>
+
+        <div class="about-buttons">
+
+            <a href="{% url 'events' %}" class="about-primary">
+                Explore Events
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="about-right">
+
+        <div class="about-glass">
+
+            <h3>🚀 Fast Registration</h3>
+            <p>Register for events in seconds</p>
+
+        </div>
+
+        <div class="about-glass">
+
+            <h3>🎓 Certificates</h3>
+            <p>Instant digital certificates</p>
+
+        </div>
+
+        <div class="about-glass">
+
+            <h3>🔔 Notifications</h3>
+            <p>Never miss updates</p>
+
+        </div>
+
+        <div class="about-glass">
+
+            <h3>👥 Community</h3>
+            <p>Connect with students</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--================== FOOTER ==================-->
+
+<footer>
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+
+            <h2>
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+                EventHub
+
+            </h2>
+
+            <p>
+
+                Modern College Event Management Platform for students and administrators.
+
+            </p>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Quick Links</h3>
+
+            <a href="{% url 'home' %}">Home</a>
+
+            <a href="#">Events</a>
+
+            <a href="{% url 'contact' %}">Contact</a>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Services</h3>
+
+            <a href="#">Registration</a>
+
+            <a href="#">Certificates</a>
+
+            <a href="#">Announcements</a>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Follow Us</h3>
+
+            <div class="social-icons">
+
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+                <a href="#"><i class="fab fa-instagram"></i></a>
+
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+
+                <a href="#"><i class="fab fa-github"></i></a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <p class="copyright">
+
+        © 2026 EventHub | College Event Management System
+
+    </p>
+
+</footer>
+
+<!--================== JAVASCRIPT ==================-->
+
+<script>
+
+const menuBtn = document.getElementById("menu-btn");
+const sidebar = document.getElementById("sidebar");
+const closeBtn = document.getElementById("close-btn");
+
+menuBtn.onclick = (e) => {
+
+    e.stopPropagation();
+
+    sidebar.classList.add("active");
+
+};
+
+closeBtn.onclick = () => {
+
+    sidebar.classList.remove("active");
+
+};
+
+// Close sidebar when clicking anywhere outside it
+document.addEventListener("click", function(e){
+
+    if(
+        sidebar.classList.contains("active") &&
+        !sidebar.contains(e.target) &&
+        e.target !== menuBtn &&
+        !menuBtn.contains(e.target)
+    ){
+        sidebar.classList.remove("active");
+    }
+
+});
+
+// Prevent sidebar clicks from closing it
+sidebar.addEventListener("click", function(e){
+
+    e.stopPropagation();
+
+});
+
+</script>
+
+<script>
+const menu = document.getElementById("menu-toggle");
+const nav = document.getElementById("nav-links");
+
+menu.addEventListener("click", () => {
+    nav.classList.toggle("active");
+});
+</script>
+
+{% if request.GET.search %}
+<script>
+window.onload = function () {
+    document.getElementById("upcoming-events").scrollIntoView({
+        behavior: "smooth"
+    });
+};
+</script>
+{% endif %}
+</body>
+</html>

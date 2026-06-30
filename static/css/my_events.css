@@ -1,0 +1,815 @@
+/* ===========================
+   GLOBAL
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+
+    color:#1e293b;
+
+    min-height:100vh;
+}
+
+.sidebar{
+
+    position:fixed;
+
+    top:0;
+
+    left:-320px;
+
+    width:300px;
+
+    height:100vh;
+
+    background:#fff;
+
+    padding:40px 25px;
+
+    box-shadow:0 10px 40px rgba(0,0,0,.15);
+
+    transition:.4s;
+
+    z-index:9999;
+
+}
+
+.sidebar.active{
+
+    left:0;
+
+}
+
+.close-btn{
+
+    text-align:right;
+
+    font-size:28px;
+
+    cursor:pointer;
+
+    margin-bottom:25px;
+
+}
+
+.sidebar-logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:35px;
+
+}
+
+.sidebar-logo i{
+
+    color:#2563eb;
+
+    font-size:30px;
+
+}
+
+.sidebar-logo h2{
+
+    color:#2563eb;
+
+}
+
+.sidebar ul{
+
+    list-style:none;
+
+}
+
+.sidebar li{
+
+    margin-bottom:15px;
+
+}
+
+.sidebar a{
+
+    display:flex;
+
+    gap:12px;
+
+    align-items:center;
+
+    text-decoration:none;
+
+    color:#334155;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    transition:.3s;
+
+}
+
+.sidebar a:hover{
+
+    background:#2563eb;
+
+    color:#fff;
+
+}
+
+/*================ NAVBAR ================*/
+
+.navbar{
+
+    position:fixed;
+
+    top:20px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:92%;
+
+    height:75px;
+
+    background:rgba(255,255,255,.75);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:20px;
+
+    padding:0 30px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    box-shadow:0 10px 35px rgba(0,0,0,.08);
+
+    z-index:999;
+
+}
+
+.left-nav{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+#menu-btn{
+
+    border:none;
+
+    background:#2563eb;
+
+    color:white;
+
+    width:48px;
+
+    height:48px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+.logo i{
+
+    font-size:30px;
+
+    color:#2563eb;
+
+}
+
+.logo h2{
+
+    color:#2563eb;
+
+}
+.nav-links{
+
+    list-style:none;
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+.nav-links li{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:#2563eb;
+
+}
+
+.nav-links i{
+
+    color:#2563eb;
+
+    font-size:22px;
+
+}
+
+.nav-links a:hover
+{
+
+    color:#2563eb;
+
+}
+.nav-links a.active{
+
+    color:#2563eb;
+}
+
+.nav-buttons{
+
+    display:flex;
+
+    gap:15px;
+
+}
+
+.login-btn{
+
+    padding:12px 24px;
+
+    background:#fff;
+
+    color:#2563eb;
+
+    border:2px solid #2563eb;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+.signup-btn{
+
+    padding:12px 24px;
+
+    background:#2563eb;
+
+    color:white;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+.profile-btn{
+
+    padding:12px 24px;
+
+    background:#e0f2fe;
+
+    color:#2563eb;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+.container{
+
+    width:90%;
+
+    max-width:1200px;
+
+    margin:140px auto 50px;
+
+}
+.page-title{
+    text-align:center;
+    /* margin-bottom:40px; */
+}
+
+.page-title h1{
+    color:#fff;
+    font-size:42px;
+    font-weight:700;
+    margin-bottom: 15px;
+}
+
+.page-title i{
+    color:#ffffff;
+    margin-right:12px;
+}
+.page-title p{
+    color:#ffffff;
+    /* margin-right:12px; */
+    margin-bottom: 40px;
+}
+
+/* ===========================
+   EVENT CARD
+=========================== */
+
+.event-card{
+
+    display:flex;
+
+    background:#fff;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin-bottom:30px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.event-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 18px 40px rgba(37,99,235,.18);
+
+}
+
+/* ===========================
+   IMAGE
+=========================== */
+
+.event-image{
+
+    width:300px;
+
+    min-width:300px;
+
+}
+
+.event-image img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+/* ===========================
+   INFO
+=========================== */
+
+.event-info{
+
+    flex:1;
+
+    padding:30px;
+
+}
+
+.event-info h2{
+
+    color:#1e40af;
+
+    margin-bottom:12px;
+
+}
+
+.event-info>p{
+
+    color:#64748b;
+
+    line-height:1.8;
+
+    margin-bottom:25px;
+
+}
+
+/* ===========================
+   DETAILS
+=========================== */
+
+.info{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:18px;
+
+    margin-bottom:30px;
+
+}
+
+.info p{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:#334155;
+
+    font-size:15px;
+
+}
+
+.info i{
+
+    color:#2563eb;
+
+    width:20px;
+
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.buttons{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:15px;
+
+    margin-top:25px;
+
+}
+
+.buttons a{
+
+    text-decoration:none;
+
+    padding:14px 24px;
+
+    border-radius:10px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.certificate-btn{
+
+    background:#f59e0b;
+    color:#fff;
+
+}
+
+.certificate-btn:hover{
+
+    background:#d97706;
+
+}
+
+.certificate-disabled{
+
+    background:#cbd5e1;
+    color:#475569;
+    border:none;
+    padding:14px 24px;
+    border-radius:10px;
+    cursor:not-allowed;
+
+}
+
+.details-btn{
+
+    background:#2563eb;
+
+    color:#fff;
+
+}
+
+.details-btn:hover{
+
+    background:#1d4ed8;
+
+}
+
+.receipt-btn{
+
+    background:#16a34a;
+
+    color:#fff;
+
+}
+
+.receipt-btn:hover{
+
+    background:#15803d;
+
+}
+
+/* ===========================
+   EMPTY PAGE
+=========================== */
+
+.empty{
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:60px 30px;
+
+    text-align:center;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+}
+
+.empty i{
+
+    font-size:90px;
+
+    color:#2563eb;
+
+    margin-bottom:25px;
+
+}
+
+.empty h2{
+
+    margin-bottom:15px;
+
+}
+
+.empty p{
+
+    color:#64748b;
+
+    margin-bottom:30px;
+
+}
+
+.empty a{
+
+    display:inline-block;
+
+    padding:14px 28px;
+
+    background:#2563eb;
+
+    color:#fff;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.empty a:hover{
+
+    background:#1d4ed8;
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:900px){
+
+    .nav-links{
+
+    display:none;
+
+}
+.certificate-toolbar{
+
+    flex-direction:column;
+
+}
+
+.certificate-toolbar input,
+.certificate-toolbar select,
+.certificate-toolbar button{
+
+    width:100%;
+
+}
+
+.category-filter{
+
+    justify-content:center;
+
+}
+
+.navbar{
+
+    width:95%;
+
+    padding:0 20px;
+
+}
+.event-card{
+
+    flex-direction:column;
+
+}
+
+.event-image{
+
+    width:100%;
+
+    min-width:100%;
+
+    height:240px;
+
+}
+
+.info{
+
+    grid-template-columns:1fr;
+
+}
+
+.buttons{
+
+    flex-direction:column;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.container{
+
+    width:95%;
+
+}
+
+.container h1{
+
+    font-size:30px;
+
+}
+
+.event-info{
+
+    padding:20px;
+
+}
+
+}
+
+/*==============================
+SEARCH & SORT
+==============================*/
+/*==============================
+SEARCH BAR
+==============================*/
+
+.certificate-toolbar{
+
+    display:flex;
+
+    gap:15px;
+
+    margin:35px 0;
+
+}
+
+.certificate-toolbar input{
+
+    flex:1;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:15px;
+
+}
+
+.certificate-toolbar select{
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+}
+
+.certificate-toolbar button{
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:15px 30px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+}
+/*==============================
+CATEGORY FILTER
+==============================*/
+
+.category-filter{
+
+    display:flex;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:40px;
+
+}
+
+.category-filter a{
+
+    text-decoration:none;
+
+    background:white;
+
+    color:#2563eb;
+
+    padding:12px 24px;
+
+    border-radius:30px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.category-filter a:hover{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+.active-filter{
+
+    background:#2563eb !important;
+
+    color:white !important;
+
+}

@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Payment Successful</title>
+
+<link rel="stylesheet" href="{% static 'css/payment_success.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="success-card">
+
+<i class="fa-solid fa-circle-check success-icon"></i>
+
+<h1>Payment Successful</h1>
+
+<p>
+
+You have successfully registered for
+
+<strong>{{ event.title }}</strong>
+
+</p>
+
+<div class="transaction">
+
+Transaction ID
+
+<br>
+
+<strong>{{ transaction_id }}</strong>
+
+</div>
+
+<a href="{% url 'my_events' %}" class="btn">
+
+    Go to My Events
+
+</a>
+
+</div>
+
+</body>
+
+</html>

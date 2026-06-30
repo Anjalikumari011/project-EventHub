@@ -1,0 +1,190 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+
+    background:#eef3ff;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-height:100vh;
+
+    padding:20px;
+
+}
+
+.payment-container{
+
+    width:100%;
+    max-width:650px;
+
+}
+
+.payment-card{
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:40px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+
+}
+
+.payment-card h1{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+    color:#1e293b;
+
+}
+
+.event-summary{
+
+    background:#f8fafc;
+
+    padding:20px;
+
+    border-radius:12px;
+
+    margin-bottom:25px;
+
+}
+
+.event-summary h2{
+
+    margin-bottom:10px;
+
+}
+
+.event-summary p{
+
+    margin:8px 0;
+
+}
+
+.price-box{
+
+    margin:25px 0;
+
+}
+
+.price-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin:12px 0;
+
+}
+
+.total{
+
+    font-size:20px;
+
+    font-weight:bold;
+
+}
+
+.payment-method{
+
+    margin:25px 0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+}
+
+.payment-method label{
+
+    padding:12px;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+}
+
+.buttons{
+
+    display:flex;
+
+    gap:15px;
+
+}
+
+.cancel-btn,
+.pay-btn{
+
+    flex:1;
+
+    text-align:center;
+
+    text-decoration:none;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    color:#fff;
+
+    font-weight:600;
+
+}
+
+.cancel-btn{
+
+    background:#ef4444;
+
+}
+
+.pay-btn{
+
+    background:#2563eb;
+
+}
+
+.cancel-btn:hover{
+
+    background:#dc2626;
+
+}
+
+.pay-btn:hover{
+
+    background:#1d4ed8;
+
+}
+
+@media(max-width:600px){
+
+.buttons{
+
+    flex-direction:column;
+
+}
+
+.payment-card{
+
+    padding:25px;
+
+}
+
+}

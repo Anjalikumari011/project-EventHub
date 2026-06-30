@@ -1,0 +1,304 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    background:#edf4ff;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-height:100vh;
+
+    padding:40px;
+
+}
+
+.certificate{
+
+    width:100%;
+
+    max-width:1000px;
+
+}
+
+.border{
+
+    background:white;
+
+    border:14px solid #d4af37;
+
+    outline:4px solid #f8e28b;
+
+    outline-offset:-20px;
+
+    padding:70px;
+
+    text-align:center;
+
+    position:relative;
+
+    overflow:hidden;
+
+    box-shadow:0 25px 70px rgba(0,0,0,.18);
+
+}
+
+.gold-seal{
+
+    width:110px;
+
+    height:110px;
+
+    margin:30px auto;
+
+    border-radius:50%;
+
+    background:#d4af37;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    font-size:45px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+
+}
+
+.seal-text{
+
+    font-size:18px;
+
+    color:#d4af37;
+
+    font-weight:700;
+
+    letter-spacing:3px;
+
+}
+
+.signature p{
+
+    margin-top:10px;
+
+    font-weight:600;
+
+    color:#475569;
+
+}
+
+.header h3{
+
+    color:#2563eb;
+
+    letter-spacing:6px;
+
+    margin-bottom:15px;
+
+}
+
+.header h1{
+
+    font-size:48px;
+
+    color:#1e293b;
+
+    margin-bottom:20px;
+
+}
+
+.header p{
+
+    font-size:20px;
+
+    color:#64748b;
+
+}
+
+.student-name{
+
+    font-size:48px;
+
+    font-family:Georgia, serif;
+
+    color:#1d4ed8;
+
+    margin:35px 0;
+
+    border-bottom:3px solid #d4af37;
+
+    display:inline-block;
+
+    padding-bottom:10px;
+
+}
+
+.content{
+
+    font-size:22px;
+
+    color:#475569;
+
+    margin:20px 0;
+
+}
+
+h2{
+
+    color:#0f172a;
+
+    font-size:36px;
+
+    margin:20px 0;
+
+}
+
+.certificate-id{
+
+    margin-top:40px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:#2563eb;
+
+}
+
+.footer{
+
+    margin-top:70px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    text-align:center;
+
+}
+
+.buttons{
+
+    margin-top:60px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+}
+
+.buttons button,
+.buttons a{
+
+    padding:15px 30px;
+
+    border:none;
+
+    background:#2563eb;
+
+    color:white;
+
+    border-radius:10px;
+
+    text-decoration:none;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.buttons button:hover,
+.buttons a:hover{
+
+    background:#1d4ed8;
+
+}
+
+@media print{
+
+    .buttons{
+
+        display:none;
+
+    }
+
+    body{
+
+        background:white;
+
+        padding:0;
+
+    }
+
+}
+
+.logo{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:30px;
+
+}
+
+.logo i{
+
+    font-size:55px;
+
+    color:#2563eb;
+
+}
+
+.logo h2{
+
+    color:#2563eb;
+
+    font-size:42px;
+
+}
+
+.issue-date{
+
+    margin-top:12px;
+
+    font-size:18px;
+
+    color:#475569;
+
+    font-weight:500;
+
+}
+
+.certificate-id{
+
+    margin-top:35px;
+
+    color:#1d4ed8;
+
+    font-size:20px;
+
+    font-weight:700;
+
+}

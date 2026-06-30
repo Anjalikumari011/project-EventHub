@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="left">
+
+        <div class="heading">
+    <h1>Welcome Back</h1>
+
+    <a href="{% url 'home' %}" class="close-btn">
+        <i class="fa-solid fa-xmark"></i>
+    </a>
+</div>
+        <p>Login to continue to your Event Dashboard.</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" autocomplete="off">
+            {% csrf_token %}
+
+            <div class="input-box">
+                <i class="fa-solid fa-user"></i>
+                <input type="text"
+                       name="username"
+                       placeholder="Username"
+                       autocomplete="off"
+       autocapitalize="none"
+       spellcheck="false"
+                       required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password"
+                       name="password"
+                       placeholder="Password"
+                       autocomplete="new-password"
+                       required>
+            </div>
+
+            <button type="submit" class="btn">
+                Login
+            </button>
+
+        </form>
+
+        <p class="login">
+            Don't have an account?
+            <a href="{% url 'signup' %}">Register</a>
+        </p>
+
+    </div>
+
+    <div class="right">
+        <h2>College Event Management</h2>
+        <p>Discover • Participate • Organize</p>
+
+        <div class="circle circle1"></div>
+        <div class="circle circle2"></div>
+    </div>
+
+</div>
+
+</body>
+</html>

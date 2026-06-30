@@ -1,0 +1,337 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile</title>
+
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!--================== SIDEBAR ==================-->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="close-btn" id="close-btn">
+        <i class="fa-solid fa-xmark"></i>
+    </div>
+
+    <div class="sidebar-logo">
+        <i class="fa-solid fa-calendar-days"></i>
+        <h2>EventHub</h2>
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="{% url 'home' %}">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'events' %}">
+                <i class="fa-solid fa-calendar-days"></i>
+                Events
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'contact' %}">
+                <i class="fa-solid fa-phone"></i>
+                Contact
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'profile' %}">
+                <i class="fa-solid fa-user"></i>
+                Profile
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'my_events' %}">
+    <i class="fa-solid fa-ticket"></i>
+    My Events
+</a>
+        </li>
+
+        <li>
+    <a href="{% url 'my_certificates' %}">
+        <i class="fa-solid fa-certificate"></i>
+        My Certificates
+    </a>
+</li>
+
+        <li>
+            <a href="{% url 'logout' %}">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+<!--================== NAVBAR ==================-->
+
+<header>
+
+<nav class="navbar">
+
+    <div class="left-nav">
+
+        <button id="menu-btn">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+        <div class="logo">
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <h2>EventHub</h2>
+
+        </div>
+
+    </div>
+
+    <div class="nav-buttons">
+
+        <a href="{% url 'home' %}" class="login-btn">
+
+            Home
+
+        </a>
+
+        <a href="{% url 'logout' %}" class="signup-btn">
+
+            Logout
+
+        </a>
+
+    </div>
+
+</nav>
+
+</header>
+
+<!--================== PROFILE ==================-->
+
+<section class="profile-section">
+
+    <div class="profile-heading">
+
+        <h1>
+
+            <i class="fa-solid fa-user"></i>
+
+            My Profile
+
+        </h1>
+
+        <p>
+
+            Manage your personal information and account settings.
+
+        </p>
+
+    </div>
+
+    <div class="profile-card">
+
+        <!-- LEFT -->
+
+        <div class="profile-left">
+
+            <div class="profile-image">
+
+                {% if request.user.profile.profile_picture %}
+    <img src="{{ request.user.profile.profile_picture.url }}" alt="Profile">
+{% else %}
+    <img src="/media/profile/default.png" alt="Default Profile">
+{% endif %}
+
+            </div>
+
+            <form method="POST"
+          action="{% url 'upload_profile_picture' %}"
+          enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <input
+            type="file"
+            name="profile_picture"
+            id="profile_picture"
+            hidden
+            onchange="this.form.submit()">
+
+        <label for="profile_picture" class="upload-btn">
+            <i class="fa-solid fa-camera"></i>
+            Upload Photo
+        </label>
+
+    </form>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="profile-right">
+
+            <div class="profile-info">
+
+                <label>Full Name</label>
+
+                <p>{{ request.user.first_name }}</p>
+
+            </div>
+
+            <div class="profile-info">
+
+                <label>Username</label>
+
+                <p>{{ request.user.username }}</p>
+
+            </div>
+
+            <div class="profile-info">
+
+                <label>Email</label>
+
+                <p>{{ request.user.email }}</p>
+
+            </div>
+
+            <div class="profile-info">
+
+                <label>Role</label>
+
+                <p>
+                    {% if request.user.is_superuser %}
+                        Admin
+                    {% else %}
+                        User
+                    {% endif %}
+                </p>
+
+            </div>
+
+            <div class="profile-info">
+
+                <label>Department</label>
+
+                <p>{{ request.user.profile.department|default:"Not Added" }}</p>
+
+            </div>
+
+            <div class="profile-info">
+
+                <label>Semester</label>
+
+                <p>{{ request.user.profile.semester|default:"Not Added" }}</p>
+
+            </div>
+
+            <div class="profile-info">
+
+                <label>Phone</label>
+
+                <p>{{ request.user.profile.phone|default:"Not Added" }}</p>
+
+            </div>
+
+            <div class="profile-info">
+
+                <label>Joined On</label>
+
+                <p>{{ request.user.date_joined|date:"d M Y" }}</p>
+
+            </div>
+
+            <div class="profile-buttons">
+
+                <a href="{% url 'edit_profile' %}" class="edit-btn">
+
+    <i class="fa-solid fa-user-pen"></i>
+
+    Edit Profile
+
+</a>
+
+                <a href="{% url 'change_password' %}" class="password-btn">
+    <i class="fa-solid fa-key"></i>
+    Change Password
+</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--================== JAVASCRIPT ==================-->
+
+<script>
+
+const menuBtn = document.getElementById("menu-btn");
+const sidebar = document.getElementById("sidebar");
+const closeBtn = document.getElementById("close-btn");
+
+menuBtn.onclick = (e) => {
+
+    e.stopPropagation();
+
+    sidebar.classList.add("active");
+
+};
+
+closeBtn.onclick = () => {
+
+    sidebar.classList.remove("active");
+
+};
+
+// Close sidebar when clicking anywhere outside it
+document.addEventListener("click", function(e){
+
+    if(
+        sidebar.classList.contains("active") &&
+        !sidebar.contains(e.target) &&
+        e.target !== menuBtn &&
+        !menuBtn.contains(e.target)
+    ){
+        sidebar.classList.remove("active");
+    }
+
+});
+
+// Prevent sidebar clicks from closing it
+sidebar.addEventListener("click", function(e){
+
+    e.stopPropagation();
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,371 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>My Certificates</title>
+
+<link rel="stylesheet"
+href="{% static 'css/my_certificates.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="close-btn" id="close-btn">
+        <i class="fa-solid fa-xmark"></i>
+    </div>
+
+    <div class="sidebar-logo">
+        <i class="fa-solid fa-calendar-days"></i>
+        <h2>EventHub</h2>
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="{% url 'home' %}">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'events' %}">
+                <i class="fa-solid fa-calendar-days"></i>
+                Events
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'contact' %}">
+                <i class="fa-solid fa-phone"></i>
+                Contact
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'profile' %}">
+                <i class="fa-solid fa-user"></i>
+                Profile
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'my_events' %}">
+                <i class="fa-solid fa-ticket"></i>
+                My Events
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'my_certificates' %}">
+                <i class="fa-solid fa-certificate"></i>
+                My Certificates
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'logout' %}">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- ================= NAVBAR ================= -->
+
+<header>
+
+<nav class="navbar">
+
+<div class="left-nav">
+
+<button id="menu-btn">
+
+<i class="fa-solid fa-bars"></i>
+
+</button>
+
+<div class="logo">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+            <h2>EventHub</h2>
+
+</div>
+
+</div>
+
+<div class="nav-buttons">
+
+<a href="{% url 'profile' %}" class="profile-btn">
+
+{{ request.user.first_name }}
+
+</a>
+
+</div>
+
+</nav>
+
+</header>
+
+<!-- ================= MAIN ================= -->
+
+<div class="container">
+
+<div class="page-title">
+
+<h1>
+
+<i class="fa-solid fa-award"></i>
+
+My Certificates ({{ certificate_count }})
+
+</h1>
+
+<p>
+
+All certificates that you have claimed.
+
+</p>
+
+</div>
+<form method="GET" class="certificate-toolbar">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search event..."
+        value="{{ request.GET.search }}"
+    >
+
+    <select name="sort">
+
+        <option value="newest"
+        {% if request.GET.sort != "oldest" %}selected{% endif %}>
+            Newest First
+        </option>
+
+        <option value="oldest"
+        {% if request.GET.sort == "oldest" %}selected{% endif %}>
+            Oldest First
+        </option>
+
+    </select>
+
+    <button type="submit">
+
+        Search
+
+    </button>
+
+</form>
+
+<div class="category-filter">
+
+<a href="{% url 'my_certificates' %}"
+class="{% if not request.GET.category %}active-filter{% endif %}">
+All
+</a>
+
+<a href="?category=Tech"
+class="{% if request.GET.category == 'Tech' %}active-filter{% endif %}">
+Tech
+</a>
+
+<a href="?category=Workshop"
+class="{% if request.GET.category == 'Workshop' %}active-filter{% endif %}">
+Workshop
+</a>
+
+<a href="?category=Sports"
+class="{% if request.GET.category == 'Sports' %}active-filter{% endif %}">
+Sports
+</a>
+
+<a href="?category=Cultural"
+class="{% if request.GET.category == 'Cultural' %}active-filter{% endif %}">
+Cultural
+</a>
+
+<a href="?category=Seminar"
+class="{% if request.GET.category == 'Seminar' %}active-filter{% endif %}">
+Seminar
+</a>
+
+</div>
+
+{% if certificates %}
+
+<div class="certificate-grid">
+
+{% for registration in certificates %}
+
+<div class="certificate-card">
+
+<div class="certificate-image">
+
+<img src="{{ registration.event.image.url }}">
+
+</div>
+
+<div class="certificate-content">
+
+<h2>
+
+{{ registration.event.title }}
+
+</h2>
+
+<p>
+
+{{ registration.event.description|truncatewords:18 }}
+
+</p>
+
+<div class="certificate-info">
+
+<p>
+
+<i class="fa-solid fa-calendar"></i>
+
+{{ registration.event.date }}
+
+</p>
+
+<p>
+
+<i class="fa-solid fa-location-dot"></i>
+
+{{ registration.event.venue }}
+
+</p>
+
+<p>
+
+<i class="fa-solid fa-user"></i>
+
+{{ registration.event.organizer }}
+
+</p>
+
+<p>
+
+<i class="fa-solid fa-id-card"></i>
+
+EH-{{ registration.event.date.year }}-{{ registration.id }}
+
+</p>
+
+</div>
+
+<div class="certificate-buttons">
+
+<a href="{% url 'certificate' registration.id %}" class="view-btn">
+
+<i class="fa-solid fa-eye"></i>
+
+View Certificate
+
+</a>
+
+<a href="{% url 'certificate' registration.id %}" target="_blank" class="download-btn">
+
+<i class="fa-solid fa-download"></i>
+
+Download
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="empty">
+
+<i class="fa-solid fa-award"></i>
+
+<h2>
+
+No Certificates Yet
+
+</h2>
+
+<p>
+
+Attend events and claim your certificates.
+
+</p>
+
+<a href="{% url 'events' %}">
+
+Explore Events
+
+</a>
+
+</div>
+
+{% endif %}
+
+</div>
+
+<script>
+
+const menuBtn=document.getElementById("menu-btn");
+const sidebar=document.getElementById("sidebar");
+const closeBtn=document.getElementById("close-btn");
+
+menuBtn.onclick=()=>{
+sidebar.classList.add("active");
+}
+
+closeBtn.onclick=()=>{
+sidebar.classList.remove("active");
+}
+
+document.addEventListener("click",(e)=>{
+
+if(
+!sidebar.contains(e.target)
+&&
+!menuBtn.contains(e.target)
+){
+
+sidebar.classList.remove("active");
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>

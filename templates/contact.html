@@ -1,0 +1,426 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | EventHub</title>
+
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<!--================== SIDEBAR ==================-->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="close-btn" id="close-btn">
+        <i class="fa-solid fa-xmark"></i>
+    </div>
+
+    <div class="sidebar-logo">
+        <i class="fa-solid fa-calendar-days"></i>
+        <h2>EventHub</h2>
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="{% url 'home' %}">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'events' %}">
+                <i class="fa-solid fa-calendar-days"></i>
+                Events
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'contact' %}">
+                <i class="fa-solid fa-phone"></i>
+                Contact
+            </a>
+        </li>
+
+        {% if user.is_authenticated %}
+
+        <li>
+            <a href="{% url 'profile' %}">
+    <i class="fa-solid fa-user"></i>
+    Profile
+</a>
+        </li>
+
+        <li>
+            <a href="{% url 'my_events' %}">
+    <i class="fa-solid fa-ticket"></i>
+    My Events
+</a>
+        </li>
+        <li>
+    <a href="{% url 'my_certificates' %}">
+        <i class="fa-solid fa-certificate"></i>
+        My Certificates
+    </a>
+</li>
+
+        <li>
+            <a href="{% url 'logout' %}">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </li>
+
+        {% else %}
+
+        <li>
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'signup' %}">
+                Sign Up
+            </a>
+        </li>
+
+        {% endif %}
+
+    </ul>
+
+</div>
+
+<!--================== NAVBAR ==================-->
+
+<header>
+
+<nav class="navbar">
+
+    <div class="left-nav">
+
+        <button id="menu-btn">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+        <div class="logo">
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <h2>EventHub</h2>
+
+        </div>
+
+    </div>
+
+    <ul class="nav-links">
+
+        <li>
+    <a href="{% url 'home' %}">
+        Home
+    </a>
+</li>
+
+        <li><a href="{% url 'events' %}">Events</a></li>
+
+        <li><a href="{% url 'contact' %}"  class="active">Contact</a></li>
+
+    </ul>
+
+    <div class="nav-buttons">
+
+        {% if user.is_authenticated %}
+
+        <a href="{% url 'profile' %}" class="profile-btn">
+
+            {{request.user.first_name}}
+
+        </a>
+
+        <a href="{% url 'logout' %}" class="login-btn">
+
+            Logout
+
+        </a>
+
+        {% else %}
+
+        <a href="{% url 'login' %}" class="login-btn">
+
+            Login
+
+        </a>
+
+        <a href="{% url 'signup' %}" class="signup-btn">
+
+            Get Started
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+</header>
+
+<!--================ HERO ================-->
+
+<section class="contact-hero">
+
+    <h1>Contact EventHub</h1>
+
+    <p>
+        We'd love to hear from you.
+        Whether you have a question, suggestion or feedback,
+        feel free to reach out.
+    </p>
+
+</section>
+
+<!--================ CONTACT ================-->
+
+<section class="contact-section">
+
+    <!-- Left -->
+
+    <div class="contact-info">
+
+        <h2>Get In Touch</h2>
+
+        <div class="info-card">
+
+            <i class="fa-solid fa-location-dot"></i>
+
+            <div>
+                <h3>Address</h3>
+                <p>Your College Name,<br>Jharkhand, India</p>
+            </div>
+
+        </div>
+
+        <div class="info-card">
+
+            <i class="fa-solid fa-envelope"></i>
+
+            <div>
+                <h3>Email</h3>
+                <p>eventhub@gmail.com</p>
+            </div>
+
+        </div>
+
+        <div class="info-card">
+
+            <i class="fa-solid fa-phone"></i>
+
+            <div>
+                <h3>Phone</h3>
+                <p>+91 9876543210</p>
+            </div>
+
+        </div>
+
+        <div class="info-card">
+
+            <i class="fa-solid fa-clock"></i>
+
+            <div>
+                <h3>Office Hours</h3>
+                <p>Monday - Friday<br>9:00 AM - 5:00 PM</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Right -->
+
+    <div class="contact-form">
+
+        <h2>Send Message</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Your Name"
+                required>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                required>
+
+            <input
+                type="text"
+                name="subject"
+                placeholder="Subject"
+                required>
+
+            <textarea
+                name="message"
+                rows="6"
+                placeholder="Write your message..."
+                required></textarea>
+
+            <button type="submit">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+                Send Message
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!--================ MAP ================-->
+
+<section class="map-section">
+
+    <h2>Find Us</h2>
+
+    <div class="map">
+
+        <iframe
+            src="https://www.google.com/maps?q=RVS+College+of+Engineering+and+Technology,+Jamshedpur&output=embed"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+
+    </div>
+
+</section>
+
+<!--================ FAQ ================-->
+
+<section class="faq-section">
+
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq">
+
+        <div class="faq-item">
+
+            <h3>How do I register for an event?</h3>
+
+            <p>
+                Simply create an account, open the Events page and click Register.
+            </p>
+
+        </div>
+
+        <div class="faq-item">
+
+            <h3>Can I cancel my registration?</h3>
+
+            <p>
+                Yes. You can cancel before the registration deadline.
+            </p>
+
+        </div>
+
+        <div class="faq-item">
+
+            <h3>Where can I download certificates?</h3>
+
+            <p>
+                Certificates will be available in your profile after the event.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--================ FOOTER ================-->
+
+<footer>
+
+    <p>
+
+        © 2026 EventHub | College Event Management System
+
+    </p>
+
+</footer>
+<script>
+
+const menuBtn = document.getElementById("menu-btn");
+const sidebar = document.getElementById("sidebar");
+const closeBtn = document.getElementById("close-btn");
+
+menuBtn.onclick = (e) => {
+
+    e.stopPropagation();
+
+    sidebar.classList.add("active");
+
+};
+
+closeBtn.onclick = () => {
+
+    sidebar.classList.remove("active");
+
+};
+
+// Close sidebar when clicking anywhere outside it
+document.addEventListener("click", function(e){
+
+    if(
+        sidebar.classList.contains("active") &&
+        !sidebar.contains(e.target) &&
+        e.target !== menuBtn &&
+        !menuBtn.contains(e.target)
+    ){
+        sidebar.classList.remove("active");
+    }
+
+});
+
+// Prevent sidebar clicks from closing it
+sidebar.addEventListener("click", function(e){
+
+    e.stopPropagation();
+
+});
+
+</script>
+
+<script>
+const menu = document.getElementById("menu-toggle");
+const nav = document.getElementById("nav-links");
+
+menu.addEventListener("click", () => {
+    nav.classList.toggle("active");
+});
+</script>
+</body>
+</html>

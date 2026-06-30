@@ -1,0 +1,311 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+}
+
+.container{
+
+    width:1200px;
+
+    max-width:100%;
+
+    display:grid;
+
+    grid-template-columns:1fr 1.2fr;
+
+    background:#fff;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+
+}
+
+.left{
+
+    background:linear-gradient(135deg,#2563eb,#4f46e5);
+
+    color:#fff;
+
+    padding:40px;
+
+}
+
+.left img{
+
+    width:100%;
+
+    height:260px;
+
+    object-fit:cover;
+
+    border-radius:15px;
+
+    margin-bottom:25px;
+
+}
+
+.left h2{
+
+    font-size:30px;
+
+    margin-bottom:15px;
+
+}
+
+.left>p{
+
+    line-height:1.7;
+
+    margin-bottom:30px;
+
+    opacity:.9;
+
+}
+
+.event-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.event-info p{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    font-size:17px;
+
+}
+
+.event-info i{
+
+    width:22px;
+
+    text-align:center;
+
+}
+
+.right{
+
+    padding:45px;
+
+}
+
+.right h1{
+
+    color:#1e293b;
+
+    margin-bottom:30px;
+
+}
+
+form{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+.input-box{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.input-box label{
+
+    margin-bottom:8px;
+
+    font-weight:600;
+
+    color:#334155;
+
+}
+
+.input-box input{
+
+    padding:14px 16px;
+
+    border:1px solid #dbe4f0;
+
+    border-radius:10px;
+
+    outline:none;
+
+    transition:.3s;
+
+    font-size:15px;
+
+}
+
+.input-box input:focus{
+
+    border-color:#2563eb;
+
+    box-shadow:0 0 8px rgba(37,99,235,.2);
+
+}
+button{
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#2563eb;
+
+    color:#fff;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+/*==========================
+BUTTON GROUP
+==========================*/
+
+.button-group{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-top:20px;
+
+}
+
+.button-group button{
+
+    flex:1;
+
+}
+
+.cancel-btn{
+
+    flex:1;
+
+    text-decoration:none;
+
+    background:#ef4444;
+
+    color:#fff;
+
+    padding:16px;
+
+    border-radius:12px;
+
+    text-align:center;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.cancel-btn:hover{
+
+    background:#dc2626;
+
+    transform:translateY(-2px);
+
+}
+
+@media(max-width:900px){
+
+.container{
+
+    grid-template-columns:1fr;
+
+}
+
+.left{
+
+    padding:30px;
+
+}
+
+.right{
+
+    padding:30px;
+
+}
+
+.left img{
+
+    height:220px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+body{
+
+    padding:15px;
+
+}
+
+.right h1{
+
+    font-size:28px;
+
+}
+
+.left h2{
+
+    font-size:24px;
+
+}
+
+button{
+
+    font-size:16px;
+
+}
+.button-group{
+
+    flex-direction:column;
+
+}
+
+}

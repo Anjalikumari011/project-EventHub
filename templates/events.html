@@ -1,0 +1,613 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events | EventHub</title>
+    <link rel="stylesheet" href="{% static 'css/events.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<!--================== SIDEBAR ==================-->
+
+<div class="sidebar" id="sidebar">
+
+    <div class="close-btn" id="close-btn">
+        <i class="fa-solid fa-xmark"></i>
+    </div>
+
+    <div class="sidebar-logo">
+        <i class="fa-solid fa-calendar-days"></i>
+        <h2>EventHub</h2>
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="{% url 'home' %}">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'events' %}">
+                <i class="fa-solid fa-calendar-days"></i>
+                Events
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'contact' %}">
+                <i class="fa-solid fa-phone"></i>
+                Contact
+            </a>
+        </li>
+
+        {% if user.is_authenticated %}
+
+        <li>
+            <a href="{% url 'profile' %}">
+    <i class="fa-solid fa-user"></i>
+    Profile
+</a>
+        </li>
+
+        <li>
+            <a href="{% url 'my_events' %}">
+    <i class="fa-solid fa-ticket"></i>
+    My Events
+</a>
+        </li>
+        <li>
+    <a href="{% url 'my_certificates' %}">
+        <i class="fa-solid fa-certificate"></i>
+        My Certificates
+    </a>
+</li>
+
+        <li>
+            <a href="{% url 'logout' %}">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </li>
+
+        {% else %}
+
+        <li>
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'signup' %}">
+                Sign Up
+            </a>
+        </li>
+
+        {% endif %}
+
+    </ul>
+
+</div>
+
+<!--================== NAVBAR ==================-->
+
+<header>
+
+<nav class="navbar">
+
+    <div class="left-nav">
+
+        <button id="menu-btn">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+        <div class="logo">
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <h2>EventHub</h2>
+
+        </div>
+
+    </div>
+
+    <ul class="nav-links">
+
+        <li>
+    <a href="{% url 'home' %}" >
+        Home
+    </a>
+</li>
+
+        <li><a href="{% url 'events' %}" class="active">Events</a></li>
+
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+
+    </ul>
+
+    <div class="nav-buttons">
+
+        {% if user.is_authenticated %}
+
+        <a href="{% url 'profile' %}" class="profile-btn">
+
+            {{request.user.first_name}}
+
+        </a>
+
+        <a href="{% url 'logout' %}" class="login-btn">
+
+            Logout
+
+        </a>
+
+        {% else %}
+
+        <a href="{% url 'login' %}" class="login-btn">
+
+            Login
+
+        </a>
+
+        <a href="{% url 'signup' %}" class="signup-btn">
+
+            Get Started
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+</header>
+
+
+{% if messages %}
+
+<div class="message-container">
+
+    {% for message in messages %}
+
+        <div class="message {{ message.tags }}">
+
+            {{ message }}
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+
+<!--================ HERO ================-->
+
+<section class="events-hero">
+
+    <div class="hero-content">
+
+        <span class="hero-badge">
+            🎉 Discover Campus Events
+        </span>
+
+        <h1>
+            Find Your Next <span>College Event</span>
+        </h1>
+
+        <p>
+            Explore hackathons, workshops, seminars, sports competitions,
+            cultural festivals and much more.
+        </p>
+
+        <form method="GET" class="search-box">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search events..."
+                value="{{ request.GET.search }}"
+            >
+
+            <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+        </form>
+
+        <div class="category-filter">
+
+<a href="{% url 'events' %}#upcoming-events"
+class="{% if not request.GET.category %}active-filter{% endif %}">
+    All
+</a>
+
+<a href="?category=Tech#upcoming-events"
+class="{% if request.GET.category == 'Tech' %}active-filter{% endif %}">
+    Tech
+</a>
+
+<a href="?category=Workshop#upcoming-events"
+class="{% if request.GET.category == 'Workshop' %}active-filter{% endif %}">
+    Workshop
+</a>
+
+<a href="?category=Sports#upcoming-events"
+class="{% if request.GET.category == 'Sports' %}active-filter{% endif %}">
+    Sports
+</a>
+
+<a href="?category=Cultural#upcoming-events"
+class="{% if request.GET.category == 'Cultural' %}active-filter{% endif %}">
+    Cultural
+</a>
+
+<a href="?category=Seminar#upcoming-events"
+class="{% if request.GET.category == 'Seminar' %}active-filter{% endif %}">
+    Seminar
+</a>
+
+</div>
+
+    </div>
+
+</section>
+
+<!-- Upcoming Event cards will come here -->
+ <!--================ EVENTS ==================-->
+
+<section class="events-section" id="upcoming-events">
+
+    <div class="section-header">
+
+        <span>Upcoming Events</span>
+
+        <h2>Explore All Events</h2>
+
+        <p>
+            Browse through all the exciting events organized by different clubs
+            and departments.
+        </p>
+
+    </div>
+
+    {% if events %}
+
+    <div class="events-grid">
+
+        {% for event in events %}
+
+        <div class="event-card">
+
+            <!-- Image -->
+
+            <div class="event-image">
+
+                <img src="{{ event.image.url }}" alt="{{ event.title }}">
+
+                <span class="event-category">
+
+                    {{ event.category }}
+
+                </span>
+
+            </div>
+
+            <!-- Content -->
+
+            <div class="event-content">
+
+                <h3>
+
+                    {{ event.title }}
+
+                </h3>
+
+                <p>
+
+                    {{ event.description|truncatewords:20 }}
+
+                </p>
+
+                <div class="event-info">
+
+                    <div>
+
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                        {{ event.date }}
+
+                    </div>
+
+                    <div>
+
+                        <i class="fa-solid fa-clock"></i>
+
+                        {{ event.time }}
+
+                    </div>
+
+                    <div>
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        {{ event.venue }}
+
+                    </div>
+
+                </div>
+
+                <div class="event-buttons">
+
+                    <button
+                        class="details-btn"
+                        data-id="{{ event.id }}"
+                        data-title="{{ event.title }}"
+                        data-description="{{ event.description }}"
+                        data-image="{{ event.image.url }}"
+                        data-date="{{ event.date }}"
+                        data-time="{{ event.time }}"
+                        data-venue="{{ event.venue }}"
+                        data-organizer="{{ event.organizer }}"
+                        data-category="{{ event.category }}"
+                        data-fee="{{ event.registration_fee }}"
+                        data-deadline="{{ event.registration_deadline }}"
+                        data-seats="{{ event.max_participants }}">
+
+                        View Details
+
+                    </button>
+
+{% if event.id in registered_events %}
+
+<span class="registered-btn">
+    ✓ Registered
+</span>
+
+{% elif event.eventregistration_set.count >= event.max_participants %}
+
+<button class="closed-btn" disabled>
+    Event Full
+</button>
+
+{% elif event.registration_deadline and event.registration_deadline < today %}
+
+<button class="closed-btn" disabled>
+    Registration Closed
+</button>
+
+{% else %}
+
+<a href="{% url 'register_event' event.id %}" class="register-btn">
+    Register
+</a>
+
+{% endif %}
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-event">
+
+        <i class="fa-solid fa-calendar-xmark"></i>
+
+        <h3>No Events Available</h3>
+
+        <p>
+
+            The administrator hasn't added any events yet.
+
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+<!--================ EVENT DETAILS ==================-->
+
+<section class="details-section" id="details-section">
+
+    <div class="details-card">
+
+        <div class="details-image">
+
+            <img id="detail-image" src="" alt="">
+
+        </div>
+
+        <div class="details-content">
+
+            <span id="detail-category" class="category"></span>
+
+            <h2 id="detail-title"></h2>
+
+            <p id="detail-description"></p>
+
+            <div class="detail-grid">
+
+                <div>
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span id="detail-date"></span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-clock"></i>
+                    <span id="detail-time"></span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span id="detail-venue"></span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-user"></i>
+                    <span id="detail-organizer"></span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                    ₹<span id="detail-fee"></span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-users"></i>
+                    <span id="detail-seats"></span> Seats
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-hourglass-end"></i>
+                    <span id="detail-deadline"></span>
+                </div>
+
+            </div>
+
+            <a href="" id="detail-register-btn" class="register-btn">
+    Register Now
+</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+<script>
+
+const menuBtn = document.getElementById("menu-btn");
+const sidebar = document.getElementById("sidebar");
+const closeBtn = document.getElementById("close-btn");
+
+menuBtn.onclick = (e) => {
+
+    e.stopPropagation();
+
+    sidebar.classList.add("active");
+
+};
+
+closeBtn.onclick = () => {
+
+    sidebar.classList.remove("active");
+
+};
+
+// Close sidebar when clicking anywhere outside it
+document.addEventListener("click", function(e){
+
+    if(
+        sidebar.classList.contains("active") &&
+        !sidebar.contains(e.target) &&
+        e.target !== menuBtn &&
+        !menuBtn.contains(e.target)
+    ){
+        sidebar.classList.remove("active");
+    }
+
+});
+
+// Prevent sidebar clicks from closing it
+sidebar.addEventListener("click", function(e){
+
+    e.stopPropagation();
+
+});
+
+</script>
+
+<script>
+const menu = document.getElementById("menu-toggle");
+const nav = document.getElementById("nav-links");
+
+menu.addEventListener("click", () => {
+    nav.classList.toggle("active");
+});
+</script>
+<script>
+
+const detailButtons = document.querySelectorAll(".details-btn");
+
+const detailSection = document.getElementById("details-section");
+
+const detailImage = document.getElementById("detail-image");
+const detailCategory = document.getElementById("detail-category");
+const detailTitle = document.getElementById("detail-title");
+const detailDescription = document.getElementById("detail-description");
+const detailDate = document.getElementById("detail-date");
+const detailTime = document.getElementById("detail-time");
+const detailVenue = document.getElementById("detail-venue");
+const detailOrganizer = document.getElementById("detail-organizer");
+const detailFee = document.getElementById("detail-fee");
+const detailSeats = document.getElementById("detail-seats");
+const detailDeadline = document.getElementById("detail-deadline");
+const detailRegisterBtn = document.getElementById("detail-register-btn");
+
+detailButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        detailImage.src = button.dataset.image;
+        detailCategory.innerText = button.dataset.category;
+        detailTitle.innerText = button.dataset.title;
+        detailDescription.innerText = button.dataset.description;
+        detailDate.innerText = button.dataset.date;
+        detailTime.innerText = button.dataset.time;
+        detailVenue.innerText = button.dataset.venue;
+        detailOrganizer.innerText = button.dataset.organizer;
+        detailFee.innerText = button.dataset.fee;
+        detailSeats.innerText = button.dataset.seats;
+        detailDeadline.innerText = button.dataset.deadline;
+        detailRegisterBtn.href = "/register/" + button.dataset.id + "/";
+
+        detailSection.style.display = "block";
+
+        detailSection.scrollIntoView({
+
+            behavior: "smooth"
+
+        });
+
+    });
+
+});
+
+</script>
+
+{% if request.GET.search %}
+<script>
+window.onload = function () {
+    document.getElementById("upcoming-events").scrollIntoView({
+        behavior: "smooth"
+    });
+};
+</script>
+{% endif %}
+</body>
+</html>

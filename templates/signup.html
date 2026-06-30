@@ -1,0 +1,124 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="stylesheet" href="{% static 'css/signup.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="left">
+
+        <div class="heading">
+    <h1>Create Account</h1>
+
+    <a href="{% url 'home' %}" class="close-btn">
+        <i class="fa-solid fa-xmark"></i>
+    </a>
+</div>
+
+        <p>
+            Join your college event community and never miss an event again.
+        </p>
+
+        {% if messages %}
+    {% for message in messages %}
+        <div class="message {{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+        <form method="POST" autocomplete="off">
+            {% csrf_token %}
+
+            <div class="input-box">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" name="fullname" placeholder="Full Name" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" name="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-at"></i>
+                <input
+    type="text"
+    name="username"
+    placeholder="Username"
+    autocomplete="off"
+    required
+>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-id-card"></i>
+                <input type="text" name="collegeid" placeholder="College ID" required>
+            </div>
+
+            <div class="input-box">
+    <i class="fa-solid fa-lock"></i>
+    <input
+        type="password"
+        id="password1"
+        name="password1"
+        placeholder="Password"
+        autocomplete="new-password"
+        required
+    >
+</div>
+
+<div class="input-box">
+    <i class="fa-solid fa-lock"></i>
+    <input
+        type="password"
+        id="password2"
+        name="password2"
+        placeholder="Confirm Password"
+        autocomplete="new-password"
+        required
+    >
+</div>
+            
+
+            <button class="btn">
+                Register
+            </button>
+            
+
+        </form>
+
+        <p class="login">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+
+    </div>
+
+    <div class="right">
+
+        <div class="circle circle1"></div>
+        <div class="circle circle2"></div>
+
+        <h2>College Event Management</h2>
+
+        <p>
+            Participate • Organize • Celebrate
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

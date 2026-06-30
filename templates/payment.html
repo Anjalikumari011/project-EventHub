@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment</title>
+
+    <link rel="stylesheet" href="{% static 'css/payment.css' %}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="payment-container">
+
+    <div class="payment-card">
+
+        <h1>Payment Summary</h1>
+
+        <div class="event-summary">
+
+            <h2>{{ event.title }}</h2>
+
+            <p>
+                <i class="fa-solid fa-calendar-days"></i>
+                {{ event.date }}
+            </p>
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                {{ event.venue }}
+            </p>
+
+        </div>
+
+        <div class="price-box">
+
+            <div class="price-row">
+
+                <span>Registration Fee</span>
+
+                <span>₹{{ event.registration_fee }}</span>
+
+            </div>
+
+            <div class="price-row">
+
+                <span>Platform Fee</span>
+
+                <span>₹0</span>
+
+            </div>
+
+            <hr>
+
+            <div class="price-row total">
+
+                <span>Total</span>
+
+                <span>₹{{ event.registration_fee }}</span>
+
+            </div>
+
+        </div>
+
+        <h3>Select Payment Method</h3>
+
+        <div class="payment-method">
+
+    <label>
+        <input type="radio" name="payment" value="upi" checked>
+        UPI
+    </label>
+
+    <label>
+        <input type="radio" name="payment" value="card">
+        Debit / Credit Card
+    </label>
+
+    <label>
+        <input type="radio" name="payment" value="netbanking">
+        Net Banking
+    </label>
+
+    <label>
+        <input type="radio" name="payment" value="cash">
+        Cash (Demo)
+    </label>
+
+</div>
+
+        <div class="buttons">
+
+            <a href="{% url 'events' %}" class="cancel-btn">
+
+                Cancel
+
+            </a>
+
+            <a href="{% url 'payment_success' %}" class="pay-btn">
+
+                Pay Now
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
